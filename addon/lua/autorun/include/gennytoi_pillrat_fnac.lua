@@ -23,10 +23,18 @@ if SERVER then
         end
     end)
 else
-    hook.Add("PostDrawTranslucentRenderables", "rat_etes_model", function()
-        local ply = LocalPlayer()
+    local RAT_MODEL = "models/gentoi/anologhorror/monster rat.mdl"
 
-        for _, ent in pairs(ents.FindByModel("models/gentoi/anologhorror/monster rat.mdl")) do
+    -- Desempenho: ignora passes de depth/skybox (o stencil + DrawColorModify rodava em todos)
+    -- e usa a lista em cache em vez de ents.FindByModel a cada chamada.
+    hook.Add("PostDrawTranslucentRenderables", "rat_etes_model", function(bDrawingDepth, bDrawingSkybox)
+        if bDrawingDepth or bDrawingSkybox then return end
+
+        local rats = pk_pills.findByModelCached and pk_pills.findByModelCached(RAT_MODEL)
+            or ents.FindByModel(RAT_MODEL)
+
+        for i = 1, #rats do
+            local ent = rats[i]
             if not IsValid(ent) then continue end
             if ent:GetNoDraw() then continue end
 
