@@ -313,6 +313,7 @@ end
 pk_pills.packStart("Rat", "noodlesPillz_fnac_rat", "gentoi/rat/fnaf3icon.png")
 pk_pills.register('pill_gentoi_fnac_rat', {
     printName='Rat',
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
     gentoi_rat_noodles = true,
 
     model="models/gentoi/anologhorror/monster rat.mdl",
